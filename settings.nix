@@ -2856,6 +2856,20 @@
                   {
                     tiled-state = nullable types.bool;
                   }
+                  {
+                    passthrough-mouse-buttons = nullable types.bool // {
+                      description = ''
+                        Whether to pass through mouse side button events to this window, allowing it to handle move/resize with mouse side buttons on its own.
+                      '';
+                    };
+                  }
+                  {
+                    inhibit-shortcuts = nullable types.bool // {
+                      description = ''
+                        Whether to inhibit compositor keyboard shortcuts for this window, passing them to the window instead.
+                      '';
+                    };
+                  }
                 ]
               )
               // {
@@ -3738,6 +3752,8 @@
             (nullable leaf "variable-refresh-rate" cfg.variable-refresh-rate)
             (nullable leaf "scroll-factor" cfg.scroll-factor)
             (nullable leaf "tiled-state" cfg.tiled-state)
+            (nullable leaf "passthrough-mouse-buttons" cfg.passthrough-mouse-buttons)
+            (nullable leaf "inhibit-shortcuts" cfg.inhibit-shortcuts)
           ])
         ]))
         (each cfg.layer-rules (cfg: [
