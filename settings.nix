@@ -1413,6 +1413,36 @@
           }
 
           {
+            blur = {
+              enable = optional types.bool true // {
+                description = ''
+                  Whether blur is enabled globally. Set to ${fmt.code "false"} to disable all background blur effects.
+                '';
+              };
+              passes = nullable types.int // {
+                description = ''
+                  Number of downsample/upsample passes. More passes result in a larger and smoother blur, but are more GPU-intensive.
+                '';
+              };
+              offset = nullable float-or-int // {
+                description = ''
+                  Pixel offset multiplier per pass. Controls the spread of each blur pass.
+                '';
+              };
+              noise = nullable float-or-int // {
+                description = ''
+                  Amount of noise to add to the blurred image to reduce color banding. Ranges from 0.0 upward; typical values are around 0.02.
+                '';
+              };
+              saturation = nullable float-or-int // {
+                description = ''
+                  Color saturation of the blurred area. 1.0 is normal saturation; values above 1.0 increase saturation.
+                '';
+              };
+            };
+          }
+
+          {
             input = {
               keyboard = {
                 xkb =
@@ -2870,6 +2900,30 @@
                       '';
                     };
                   }
+                  {
+                    background-effect = section {
+                      xray = nullable types.bool // {
+                        description = ''
+                          When ${fmt.code "true"}, the window sees through to the wallpaper only (efficient xray blur). When ${fmt.code "false"}, blurs the actual rendered content below the window (GPU-heavy).
+                        '';
+                      };
+                      blur = nullable types.bool // {
+                        description = ''
+                          Whether to enable or disable blur for this window. ${fmt.code "true"} forces blur on, ${fmt.code "false"} forces blur off, and ${fmt.code "null"} (default) respects the ext-background-effect Wayland protocol request.
+                        '';
+                      };
+                      noise = nullable float-or-int // {
+                        description = ''
+                          Override the global noise amount for this window. Adds noise to reduce color banding.
+                        '';
+                      };
+                      saturation = nullable float-or-int // {
+                        description = ''
+                          Override the global saturation for this window. 1.0 is normal saturation.
+                        '';
+                      };
+                    };
+                  }
                 ]
               )
               // {
@@ -2903,6 +2957,18 @@
                         A regular expression to match against the namespace of the layer surface.
 
                         All layer surfaces have a namespace set once at creation. When this rule is non-null, the regex must match the namespace of the layer surface for this rule to match.
+                      '';
+                    };
+                  }
+                  {
+                    layer = nullable (enum [
+                      "background"
+                      "bottom"
+                      "top"
+                      "overlay"
+                    ]) // {
+                      description = ''
+                        Match layer-shell surfaces by their layer. Possible values are ${fmt.code ''"background"''}, ${fmt.code ''"bottom"''}, ${fmt.code ''"top"''}, and ${fmt.code ''"overlay"''}.
                       '';
                     };
                   }
@@ -2961,6 +3027,30 @@
 
                         This is a natural extension of the April Fools' 2025 feature.
                       '';
+                    };
+                  }
+                  {
+                    background-effect = section {
+                      xray = nullable types.bool // {
+                        description = ''
+                          When ${fmt.code "true"}, the layer surface sees through to the wallpaper only (efficient xray blur). When ${fmt.code "false"}, blurs the actual rendered content below the surface (GPU-heavy).
+                        '';
+                      };
+                      blur = nullable types.bool // {
+                        description = ''
+                          Whether to enable or disable blur for this layer surface. ${fmt.code "true"} forces blur on, ${fmt.code "false"} forces blur off, and ${fmt.code "null"} (default) respects the ext-background-effect Wayland protocol request.
+                        '';
+                      };
+                      noise = nullable float-or-int // {
+                        description = ''
+                          Override the global noise amount for this layer surface. Adds noise to reduce color banding.
+                        '';
+                      };
+                      saturation = nullable float-or-int // {
+                        description = ''
+                          Override the global saturation for this layer surface. 1.0 is normal saturation.
+                        '';
+                      };
                     };
                   }
                 ]
@@ -3635,6 +3725,15 @@
         (leaf "screenshot-path" cfg.screenshot-path)
         (flag' "prefer-no-csd" cfg.prefer-no-csd)
 
+        (plain' "blur" [
+          (toggle "off" cfg.blur [
+            (nullable leaf "passes" cfg.blur.passes)
+            (nullable leaf "offset" cfg.blur.offset)
+            (nullable leaf "noise" cfg.blur.noise)
+            (nullable leaf "saturation" cfg.blur.saturation)
+          ])
+        ])
+
         (plain' "overview" [
           (nullable leaf "zoom" cfg.overview.zoom)
           (nullable leaf "backdrop-color" cfg.overview.backdrop-color)
@@ -3754,6 +3853,12 @@
             (nullable leaf "tiled-state" cfg.tiled-state)
             (nullable leaf "passthrough-mouse-buttons" cfg.passthrough-mouse-buttons)
             (nullable leaf "inhibit-shortcuts" cfg.inhibit-shortcuts)
+            (plain' "background-effect" [
+              (nullable leaf "xray" cfg.background-effect.xray)
+              (nullable leaf "blur" cfg.background-effect.blur)
+              (nullable leaf "noise" cfg.background-effect.noise)
+              (nullable leaf "saturation" cfg.background-effect.saturation)
+            ])
           ])
         ]))
         (each cfg.layer-rules (cfg: [
@@ -3766,6 +3871,12 @@
             (nullable (map' leaf corner-radius) "geometry-corner-radius" cfg.geometry-corner-radius)
             (nullable leaf "place-within-backdrop" cfg.place-within-backdrop)
             (nullable leaf "baba-is-float" cfg.baba-is-float)
+            (plain' "background-effect" [
+              (nullable leaf "xray" cfg.background-effect.xray)
+              (nullable leaf "blur" cfg.background-effect.blur)
+              (nullable leaf "noise" cfg.background-effect.noise)
+              (nullable leaf "saturation" cfg.background-effect.saturation)
+            ])
           ])
         ]))
 
