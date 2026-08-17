@@ -6,7 +6,7 @@
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     niri-stable.url = "github:niri-wm/niri/v26.04";
-    niri-unstable.url = "github:niri-wm/niri";
+    niri-unstable.url = "github:TophC7/niri";
 
     xwayland-satellite-stable.url = "github:Supreeeme/xwayland-satellite/v0.8.1";
     xwayland-satellite-unstable.url = "github:Supreeeme/xwayland-satellite";

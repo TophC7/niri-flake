@@ -55,6 +55,8 @@
   "move-window-up-or-to-workspace-up"
   "consume-or-expel-window-left"
   "consume-or-expel-window-right"
+  "consume-or-expel-window-left-or-monitor-left"
+  "consume-or-expel-window-right-or-monitor-right"
   "consume-window-into-column"
   "expel-window-from-column"
   "swap-window-left"

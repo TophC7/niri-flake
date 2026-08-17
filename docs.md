@@ -28,7 +28,7 @@ To access this package under `pkgs.niri-stable`, you should use [`overlays.niri`
 
 The latest commit to the development branch of niri.
 
-Currently, this is exactly commit [`6062844`](https://github.com/niri-wm/niri/tree/606284464d4a99bb35710fee68192bc71085ee7c) which was authored on `2026-08-14 12:25:56`.
+Currently, this is exactly commit [`01547aa`](https://github.com/niri-wm/niri/tree/01547aa1140d45408af5bfb9cbf3ef965cf6c8d4) which was authored on `2026-08-11 19:25:21`.
 
 > [!warning]
 > `niri-unstable` is not a released version, there are no stability guarantees, and it may break your workflow from itme to time.
@@ -4137,6 +4137,20 @@ Takes effect only when the window is on an output with [`outputs.<name>.variable
 ## `programs.niri.settings.window-rules.*.tiled-state`
 - type: `null or boolean`
 - default: `null`
+
+
+## `programs.niri.settings.window-rules.*.passthrough-mouse-buttons`
+- type: `null or boolean`
+- default: `null`
+
+Whether to pass mouse side-button events through to this window instead of using them to move or resize it.
+
+
+## `programs.niri.settings.window-rules.*.inhibit-shortcuts`
+- type: `null or boolean`
+- default: `null`
+
+Whether to pass compositor keyboard shortcuts and mouse-button binds through to this window.
 
 
 <!-- programs.niri.settings.window-rules.*.background-effect -->

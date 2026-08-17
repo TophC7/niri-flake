@@ -2855,6 +2855,20 @@
                     tiled-state = nullable types.bool;
                   }
                   {
+                    passthrough-mouse-buttons = nullable types.bool // {
+                      description = ''
+                        Whether to pass mouse side-button events through to this window instead of using them to move or resize it.
+                      '';
+                    };
+                  }
+                  {
+                    inhibit-shortcuts = nullable types.bool // {
+                      description = ''
+                        Whether to pass compositor keyboard shortcuts and mouse-button binds through to this window.
+                      '';
+                    };
+                  }
+                  {
                     background-effect = background-effect "window";
                   }
                   {
@@ -3961,6 +3975,8 @@
             (nullable leaf "variable-refresh-rate" cfg.variable-refresh-rate)
             (nullable leaf "scroll-factor" cfg.scroll-factor)
             (nullable leaf "tiled-state" cfg.tiled-state)
+            (nullable leaf "passthrough-mouse-buttons" cfg.passthrough-mouse-buttons)
+            (nullable leaf "inhibit-shortcuts" cfg.inhibit-shortcuts)
             (popups "popups" cfg.popups)
           ])
         ]))
